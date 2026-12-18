@@ -1,4 +1,5 @@
 ---
+published: false  # hidden from the site; delete this line to show it again
 title: "Efficient Model-Based RL"
 header:
     teaser: '/files/2026-nmbrl/teaser.png'

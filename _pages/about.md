@@ -6,6 +6,8 @@ redirect_from:
   - /about.html
 ---
 
+{% include news.html limit=5 %}
+
 <section id="publications" class="archive">
 <h1 class="archive__title">Highlighted Work</h1>
 {% if site.author.googlescholar and site.author.orcid %}
@@ -45,7 +47,8 @@ redirect_from:
 
 <section id="bio" class="archive">
 <h1 class="archive__title">Short Biography</h1>
-<div class="wordwrap">Research Scientist at the <a href="https://www.fzi.de/en/" target="_blank" style="text-decoration: underline;">FZI Research Center for Information Technology</a> in Germany for the past 3 years. After High-School in Romania, received BS and MS at the <a href="https://www.kit.edu/english/index.php" target="_blank" style="text-decoration: underline;">KIT Karlsruhe Institute of Technology, Germany</a> in Computer Science, specializing in AI and Robotics. Just finished PhD in AI and Neuromorphic Computing at the <a href="https://www.kit.edu/english/index.php" target="_blank" style="text-decoration: underline;">KIT</a> under the supervision of Juergen Becker and co-supervision of Yulia Sandamirskaya.</div>
+<div class="wordwrap">Postdoctoral Researcher in Reinforcement Learning at the <a href="https://www.oist.jp/research/research-units/ncu" target="_blank" style="text-decoration: underline;">Neural Computation Unit, OIST</a> in Japan, supervised by Kenji Doya, researching model-based and hierarchical RL for sample-efficient real-world learning. From November 2026 to January 2027, Visiting Researcher at the Intelligent Autonomous Systems Lab of <a href="https://www.tu-darmstadt.de/index.en.jsp" target="_blank" style="text-decoration: underline;">TU Darmstadt</a>, hosted by Jan Peters.<br><br>
+Previously, Research Scientist at the <a href="https://www.fzi.de/en/" target="_blank" style="text-decoration: underline;">FZI Research Center for Information Technology</a> in Germany (2022–2026), developing efficient ML models co-designed with specialized hardware, in projects with industry partners. After High-School in Romania, received BS and MS at the <a href="https://www.kit.edu/english/index.php" target="_blank" style="text-decoration: underline;">KIT Karlsruhe Institute of Technology, Germany</a> in Computer Science, specializing in AI and Robotics, followed by a PhD in AI and Neuromorphic Computing at <a href="https://www.kit.edu/english/index.php" target="_blank" style="text-decoration: underline;">KIT</a> (grade 1.0, magna cum laude) under the supervision of Juergen Becker and co-supervision of Yulia Sandamirskaya.</div>
 </section>
 
 <section id="other-interests" class="archive">

@@ -1,105 +1,88 @@
 {% include base_path %}
 
-{% if post.header.teaser %}
-{% capture teaser %}{{ post.header.teaser }}{% endcapture %}
-{% else %}
-{% assign teaser = "/images/Blank_Square.png" %}
-{% endif %}
+{% assign teaser = post.header.teaser %}
 
 {% if post.id %}
 {% assign title = post.title | markdownify | remove: "<p>" | remove: "</p>" %}
 {% else %}
 {% assign title = post.title %}
 {% endif %}
-<div class="card">
-  <div class="{{ include.type | default: " list" }}__item">
-    <article class="archive__item" itemscope itemtype="http://schema.org/CreativeWork">
-      <div class="archive__item-header">
-        <div class="archive__item__inner">
-          {% if teaser %}
-          <div class="archive__item-teaser">
-            <img src="{% if teaser contains " ://" %}{{ teaser }}{% else %}{{ teaser | prepend: base_path }}{% endif %}"
-              alt="">
-          </div>
-          {% endif %}
-          <div class="archive__item-content"
-            style="display: flex; flex-direction: column; justify-content:space-around;">
-            <h2 class="archive__item-title" itemprop="headline" style="margin: 0;">
-              {% if post.link %}
-              <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i
-                  class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
-              {% else %}
-              <a href="{{ base_path }}{{ post.url }}" rel="permalink" style="font-size: 0.85em;">{{ title }}</a>
-              {% endif %}
-            </h2>
+<div class="card pub-card{% if include.type == 'grid' %} grid__item{% endif %}{% unless teaser %} pub-card--no-media{% endunless %}">
+  <article class="archive__item pub-card__inner" itemscope itemtype="http://schema.org/CreativeWork">
+    {% if teaser %}
+    <a class="pub-card__media" href="{{ base_path }}{{ post.url }}" tabindex="-1" aria-hidden="true">
+      <img src="{% if teaser contains '://' %}{{ teaser }}{% else %}{{ teaser | prepend: base_path }}{% endif %}"
+        alt="" loading="lazy">
+    </a>
+    {% endif %}
 
-            {% if post.read_time %}
-            <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
-            {% endif %}
-
-            {% if post.collection == 'teaching' %}
-            <p> {{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }} </p>
-            {% endif %}
-
-            {% if post.awards %}
-            <p style="font-size: 0.85em; margin-bottom: 0.2em; margin-top: -0.5em;">{{ post.awards }} </p>
-            {% endif %}
-
-            {% if post.authors %}
-            <p style="font-size: 0.75em; margin-top: 0.2em;">{{ post.authors }} </p>
-            {% endif %}
-            <p class="publication-links" style="margin-bottom: 0.2em; padding-bottom: 0;">
-              {% if post.paperurl %}
-              <a href="{{ post.paperurl }}" target="_blank"><i class="fas fa-fw fa-file-pdf"
-                  aria-hidden="true"></i>Paper</a>&nbsp;&nbsp;&nbsp;
-              {% endif %}
-              {% if post.linkedin %}
-              <a href="{{ post.linkedin }}" target="_blank"><i class="fab fa-fw fa-linkedin"
-                  aria-hidden="true"></i>LinkedIn</a>&nbsp;&nbsp;&nbsp;
-              {% endif %}
-              {% if post.youtube %}
-              <a href="{{ post.youtube }}" target="_blank"><i class="fab fa-fw fa-youtube"
-                  aria-hidden="true"></i>YouTube</a>&nbsp;&nbsp;&nbsp;
-              {% endif %}
-              {% if post.githuburl %}
-              <a href="{{ post.githuburl }}" target="_blank"><i class="fab fa-fw fa-github"
-                  aria-hidden="true"></i>GitHub</a>
-              {% endif %}
-            </p>
-          </div>
-        </div>
-      </div>
-      <div class="archive__item-indented-content">
-
-        {% if post.excerpt and site.read_more != 'enabled' %}
-        <p class="archive__item-excerpt" itemprop="description">{{ post.excerpt | markdownify }}</p>
-        {% elsif post.excerpt and site.read_more == 'enabled' %}
-        <p class="archive__item-excerpt" itemprop="description">
-        <p>{{ post.excerpt | markdownify | remove: '
-        <p>' | remove: '</p>' }}<strong><a href="{{ base_path }}{{ post.url }}" rel="permalink"> Read more</a></strong>
-        </p>
-        </p>
+    <div class="pub-card__body">
+      <h2 class="archive__item-title pub-card__title" itemprop="headline">
+        {% if post.link %}
+        <a href="{{ post.link }}">{{ title }}</a> <a href="{{ base_path }}{{ post.url }}" rel="permalink"><i
+            class="fa fa-link" aria-hidden="true" title="permalink"></i><span class="sr-only">Permalink</span></a>
+        {% else %}
+        <a href="{{ base_path }}{{ post.url }}" rel="permalink">{{ title }}</a>
         {% endif %}
+      </h2>
 
-        {% if post.citation and post.paperurl and post.slidesurl %}
-        <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}" target="_blank">Download
-            Slides</a>
-        </p>
-        {% elsif post.citation and post.paperurl %}
-        <p>Recommended citation: {{ post.citation }}
-        </p>
-        {% elsif post.citation and post.slidesurl %}
-        <p>Recommended citation: {{ post.citation }}<br /><a href="{{ post.slidesurl }}" target="_blank">Download
-            Slides</a>
-        </p>
-        {% elsif post.citation %}
-        <p>Recommended citation: {{ post.citation }}</p>
-        {% elsif post.paperurl %}
-        <p></p>
-        {% elsif post.slidesurl %}
-        <p><a href="{{ post.slidesurl }}" target="_blank">Download Slides</a></p>
-        {% endif %}
+      {% if post.read_time %}
+      <p class="page__meta"><i class="fa fa-clock" aria-hidden="true"></i> {% include read-time.html %}</p>
+      {% endif %}
+
+      {% if post.collection == 'teaching' %}
+      <p class="pub-card__venue">{{ post.type }}, <i>{{ post.venue }}</i>, {{ post.date | default: "1900-01-01" | date: "%Y" }}</p>
+      {% endif %}
+
+      {% if post.awards %}
+      <p class="pub-card__venue">{{ post.awards }}</p>
+      {% endif %}
+
+      {% if post.authors %}
+      <p class="pub-card__authors">{{ post.authors }}</p>
+      {% endif %}
+
+      {% if post.excerpt and site.read_more != 'enabled' %}
+      <div class="archive__item-excerpt pub-card__excerpt" itemprop="description">{{ post.excerpt | markdownify }}</div>
+      {% elsif post.excerpt and site.read_more == 'enabled' %}
+      <div class="archive__item-excerpt pub-card__excerpt" itemprop="description">
+        {{ post.excerpt | markdownify }}
+        <p><strong><a href="{{ base_path }}{{ post.url }}" rel="permalink">Read more</a></strong></p>
       </div>
-    </article>
-  </div>
+      {% endif %}
+
+      {% if post.citation %}
+      <p class="pub-card__citation">Recommended citation: {{ post.citation }}</p>
+      {% endif %}
+
+      {% if post.paperurl or post.bibtexurl or post.slidesurl or post.linkedin or post.youtube or post.githuburl %}
+      <p class="publication-links">
+        {% if post.paperurl %}
+        <a class="pub-link" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-file-pdf"
+            aria-hidden="true"></i>Paper</a>
+        {% endif %}
+        {% if post.githuburl %}
+        <a class="pub-link" href="{{ post.githuburl }}" target="_blank" rel="noopener"><i class="fab fa-fw fa-github"
+            aria-hidden="true"></i>Code</a>
+        {% endif %}
+        {% if post.youtube %}
+        <a class="pub-link" href="{{ post.youtube }}" target="_blank" rel="noopener"><i class="fab fa-fw fa-youtube"
+            aria-hidden="true"></i>Video</a>
+        {% endif %}
+        {% if post.slidesurl %}
+        <a class="pub-link" href="{{ post.slidesurl }}" target="_blank" rel="noopener"><i
+            class="fas fa-fw fa-person-chalkboard" aria-hidden="true"></i>Slides</a>
+        {% endif %}
+        {% if post.bibtexurl %}
+        <a class="pub-link" href="{{ post.bibtexurl }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-quote-right"
+            aria-hidden="true"></i>BibTeX</a>
+        {% endif %}
+        {% if post.linkedin %}
+        <a class="pub-link" href="{{ post.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-fw fa-linkedin"
+            aria-hidden="true"></i>LinkedIn</a>
+        {% endif %}
+      </p>
+      {% endif %}
+    </div>
+  </article>
 </div>

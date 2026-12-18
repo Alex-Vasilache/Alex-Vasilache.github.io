@@ -1,0 +1,50 @@
+# News / announcements shown at the top of the homepage.
+#
+# Add a new item anywhere in this list; they are sorted by date automatically
+# (newest first). Fields:
+#   date:      YYYY-MM-DD (shown as "Mon YYYY")
+#   text:      Markdown — links, **bold**, etc. work
+#   icon:      optional Font Awesome icon name, e.g. trophy, file-lines, graduation-cap,
+#              microphone, briefcase, bullhorn (default: bullhorn)
+#   highlight: optional, true to give the item an accent colour and a "New" badge
+#
+# Only the newest `news_visible` items (set in about.md, default 5) are shown;
+# the rest go under a "Show older news" toggle.
+
+- date: 2026-11-01
+  icon: plane
+  highlight: true
+  text: "Visiting Researcher at the **Intelligent Autonomous Systems Lab, TU Darmstadt**, hosted by Jan Peters (Nov 2026 – Jan 2027)."
+
+- date: 2026-04-01
+  icon: briefcase
+  highlight: true
+  text: "Started as a **Postdoctoral Researcher** in Reinforcement Learning at the [Neural Computation Unit, OIST](https://www.oist.jp/research/research-units/ncu), Japan, with Kenji Doya."
+
+- date: 2025-11-27
+  icon: graduation-cap
+  text: "Successfully defended my **PhD** in AI and Neuromorphic Computing at [KIT](https://www.kit.edu/english/index.php) with grade 1.0 (magna cum laude)!"
+
+- date: 2025-09-02
+  icon: trophy
+  text: "**Best Student Paper Award** at ICANN 2025 for [Evolving Spatially Embedded Recurrent Spiking Neural Networks for Control Tasks](/publication/2025-09-01-evolving-snn)."
+
+- date: 2025-07-02
+  icon: file-lines
+  text: "[Training Neural Networks by Optimizing Neuron Positions](/publication/2025-07-02-optimizing-neurons) accepted at Living Machines 2025."
+
+- date: 2025-05-01
+  icon: trophy
+  text: "**Best Paper Award** at ICONS 2025 for [A PyTorch-Compatible Spike Encoding Framework](/publication/2025-05-01-spike-encoding)."
+
+- date: 2025-03-01
+  icon: file-lines
+  text: "[Realtime-Capable Hybrid Spiking Neural Networks for Neural Decoding](/publication/2025-03-01-realtime-snn) presented at NICE 2025."
+
+- date: 2024-12-11
+  icon: trophy
+  text: "**Best Paper Award** at IECBES 2024 for [Sleep Stage and Apnea Classification from Single-Lead ECG](/publication/2024-12-01-sleep-apnea)."
+
+- date: 2024-10-01
+  icon: medal
+  text: "**2nd place** in the Grand Challenge on Neural Decoding at BioCAS 2024 with [Hybrid Spiking Neural Networks](/publication/2024-10-01-hybrid-snn)."

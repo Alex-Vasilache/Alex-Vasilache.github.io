@@ -8,6 +8,8 @@
 #      Markdown formatted page while the second is generated using JSON.
 
 main:
+  - title: "News"
+    url: /#news
   - title: "Papers"
     url: /#publications
   - title: "Awards"

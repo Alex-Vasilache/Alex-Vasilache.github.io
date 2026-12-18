@@ -26,9 +26,9 @@ author:
   avatar           : "/images/profile_pic.png"
   name             : "Alexandru Vasilache"
   pronouns         : # example: "she/her"  
-  bio              : "Artificial Intelligence Researcher developing efficient Machine Learning and Reinforcement Learning algorithms for any application: control, neural decoding, healthcare, industry and beyond."
+  bio              : "Postdoctoral Researcher in Reinforcement Learning: model-based and hierarchical RL for sample-efficient real-world learning, building on a Ph.D. in efficient ML and Neuromorphic Computing."
   location         :
-  employer         :
+  employer         : "OIST, Japan"
   uri              : # URL
   email            : 
 

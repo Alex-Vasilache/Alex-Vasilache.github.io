@@ -1,0 +1,9 @@
+{% assign n = include.item %}
+<li class="news__item{% if n.highlight %} news__item--highlight{% endif %}">
+  <span class="news__icon" aria-hidden="true"><i class="fas fa-fw fa-{{ n.icon | default: 'bullhorn' }}"></i></span>
+  <div class="news__content">
+    <time class="news__date" datetime="{{ n.date }}">{{ n.date | date: "%b %Y" }}</time>
+    {% if n.highlight %}<span class="news__badge">New</span>{% endif %}
+    <div class="news__text">{{ n.text | markdownify | remove: "<p>" | remove: "</p>" }}</div>
+  </div>
+</li>

@@ -74,7 +74,13 @@ function updateNav() {
 $(window).on('resize', function () {
   updateNav();
 });
-screen.orientation.addEventListener("change", function () {
+if (window.screen && screen.orientation && screen.orientation.addEventListener) {
+  screen.orientation.addEventListener("change", function () {
+    updateNav();
+  });
+}
+// Re-measure once fonts/images have loaded, in case widths changed
+$(window).on('load', function () {
   updateNav();
 });
 
