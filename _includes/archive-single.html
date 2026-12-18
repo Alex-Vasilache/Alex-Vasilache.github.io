@@ -55,7 +55,7 @@
       <p class="pub-card__citation">Recommended citation: {{ post.citation }}</p>
       {% endif %}
 
-      {% if post.paperurl or post.bibtexurl or post.slidesurl or post.linkedin or post.youtube or post.githuburl %}
+      {% if post.paperurl or post.slidesurl or post.linkedin or post.youtube or post.githuburl %}
       <p class="publication-links">
         {% if post.paperurl %}
         <a class="pub-link" href="{{ post.paperurl }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-file-pdf"
@@ -72,10 +72,6 @@
         {% if post.slidesurl %}
         <a class="pub-link" href="{{ post.slidesurl }}" target="_blank" rel="noopener"><i
             class="fas fa-fw fa-person-chalkboard" aria-hidden="true"></i>Slides</a>
-        {% endif %}
-        {% if post.bibtexurl %}
-        <a class="pub-link" href="{{ post.bibtexurl }}" target="_blank" rel="noopener"><i class="fas fa-fw fa-quote-right"
-            aria-hidden="true"></i>BibTeX</a>
         {% endif %}
         {% if post.linkedin %}
         <a class="pub-link" href="{{ post.linkedin }}" target="_blank" rel="noopener"><i class="fab fa-fw fa-linkedin"
