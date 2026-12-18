@@ -353,3 +353,52 @@
     margin-bottom: 0.6em;
   }
 }
+
+/* ---------- Sidebar (fixed column on wide screens, e.g. tablets in landscape) ---------- */
+
+@media screen and (min-width: 1305px) {
+  .sidebar {
+    scrollbar-width: none; /* keep it scrollable, hide the grey bar */
+    -ms-overflow-style: none;
+    padding-right: 1em;
+
+    &::-webkit-scrollbar {
+      display: none;
+    }
+  }
+
+  .author__avatar img {
+    max-width: min(175px, 100%);
+  }
+
+  .sidebar .author__name {
+    font-size: 1.1em;
+    line-height: 1.25;
+  }
+
+  .sidebar .author__bio {
+    font-size: 0.8em;
+    line-height: 1.45;
+    margin-bottom: 1em;
+  }
+
+  .sidebar .author__urls {
+    li {
+      display: block;
+      padding: 0;
+      font-size: 0.8em;
+      line-height: 1.4;
+      overflow-wrap: anywhere;
+    }
+
+    a {
+      font-size: 1em;
+      margin-bottom: 0;
+      padding: 0.3em 0;
+    }
+
+    li:not(:has(a)) {
+      padding: 0.3em 0;
+    }
+  }
+}
